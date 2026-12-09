@@ -72,8 +72,9 @@
     <Compile Include="Controllers\Settings\About\AboutController.cs" />
     <Compile Include="Controllers\Settings\Aggregators\AggregatorController.cs" />
     <Compile Include="Controllers\Settings\Aggregators\AggregatorDeleteController.cs" />
+    <Compile Include="Controllers\Settings\Aggregators\AggregatorDeleteResetSubscriptionController.cs" />
     <Compile Include="Controllers\Settings\Aggregators\AggregatorsController.cs" />
-    <Compile Include="Controllers\Settings\Aggregators\AggregatorDeleteSubscriptionController.cs" />
+    <Compile Include="Controllers\Settings\Aggregators\AggregatorDeleteAggregatedSubscriptionController.cs" />
     <Compile Include="Controllers\Settings\Caches\CacheController.cs" />
     <Compile Include="Controllers\Settings\Caches\CacheDeleteController.cs" />
     <Compile Include="Controllers\Settings\Caches\CacheDeleteSubscriptionController.cs" />

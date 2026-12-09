@@ -36,7 +36,9 @@ namespace MultiPlug.Ext.IFTTT.Controllers.Settings.Aggregators
                     EventDescription = Aggregator.Event.Description,
                     AggregateSubscriptionGuid = Aggregator.AggregatedSubscriptions.Select(s => s.Guid).ToArray(),
                     AggregateSubscriptionId = Aggregator.AggregatedSubscriptions.Select(s => s.Id).ToArray(),
+                    AggregateSubscriptionSubjectName = Aggregator.AggregatedSubscriptions.Select(s => s.SubjectName == null ? string.Empty : s.SubjectName).ToArray(),
                     AggregateSubscriptionConnected = Aggregator.AggregatedSubscriptions.Select(s => s.Connected).ToArray(),
+                    AggregateSubscriptionCurrentValue = Aggregator.AggregatedSubscriptions.Select(s => s.StoredPayloadSubject == null ? string.Empty : s.StoredPayloadSubject.Value).ToArray(),
                     ResetSubscriptionGuid = Aggregator.ResetSubscriptions.Select(s => s.Guid).ToArray(),
                     ResetSubscriptionId = Aggregator.ResetSubscriptions.Select(s => s.Id).ToArray(),
                     ResetSubscriptionConnected = Aggregator.ResetSubscriptions.Select(s => s.Connected).ToArray(),
@@ -62,7 +64,9 @@ namespace MultiPlug.Ext.IFTTT.Controllers.Settings.Aggregators
 
                 if (theModel.AggregateSubscriptionGuid != null &&
                     theModel.AggregateSubscriptionId != null && 
-                    theModel.AggregateSubscriptionGuid.Length == theModel.AggregateSubscriptionId.Length)
+                    theModel.AggregateSubscriptionSubjectName != null &&
+                    theModel.AggregateSubscriptionGuid.Length == theModel.AggregateSubscriptionId.Length &&
+                    theModel.AggregateSubscriptionGuid.Length == theModel.AggregateSubscriptionSubjectName.Length)
                 {
                     for (int i = 0; i < theModel.AggregateSubscriptionGuid.Length; i++)
                     {
@@ -75,6 +79,7 @@ namespace MultiPlug.Ext.IFTTT.Controllers.Settings.Aggregators
                         {
                             Guid = (string.IsNullOrEmpty(theModel.AggregateSubscriptionGuid[i])) ? Guid.NewGuid().ToString() : theModel.AggregateSubscriptionGuid[i],
                             Id = theModel.AggregateSubscriptionId[i],
+                            SubjectName = theModel.AggregateSubscriptionSubjectName[i]
                         });
                     }
                 }

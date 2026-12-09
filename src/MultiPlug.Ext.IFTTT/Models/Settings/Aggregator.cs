@@ -1,6 +1,4 @@
-﻿using MultiPlug.Base;
-using MultiPlug.Ext.IFTTT.Components.Aggregator;
-
+﻿
 namespace MultiPlug.Ext.IFTTT.Models.Settings
 {
     public class Aggregator
@@ -11,6 +9,8 @@ namespace MultiPlug.Ext.IFTTT.Models.Settings
         public string[] AggregateSubscriptionGuid { get; set; }
         public string[] AggregateSubscriptionId { get; set; }
         public bool[] AggregateSubscriptionConnected { get; internal set; }
+        public string[] AggregateSubscriptionSubjectName { get; set; }
+        public string[] AggregateSubscriptionCurrentValue { get; set; }
         public string[] ResetSubscriptionGuid { get; set; }
         public string[] ResetSubscriptionId { get; set; }
         public bool[] ResetSubscriptionConnected { get; internal set; }

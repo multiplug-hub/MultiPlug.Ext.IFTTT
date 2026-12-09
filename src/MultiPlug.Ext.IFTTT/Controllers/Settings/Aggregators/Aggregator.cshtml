@@ -8,6 +8,12 @@
     }
 }
 
+<style>
+    .btn-fr {
+    float: right;
+    }
+</style>
+
 <form action="" method="post" accept-charset="utf-8" enctype="application/x-www-form-urlencoded" autocomplete="off">
     <section class="row-fluid">
 
@@ -51,92 +57,104 @@
         </div>
 
         <div class="row-fluid">
-            <div class="span6">
+            <div class="span12">
                 <h3 class="box-header">
-                    Aggregate Subscriptions
+                    Subscriptions
                 </h3>
                 <div class="box non-collapsible">
+                    <h4>Aggregate Subscriptions</h4>
+                    <p><i class="icon-info-sign"></i> Select only one Subject per Subscription. The first Subject will always be used.</p>
                     <div class="row-fluid">
+                        <div class="well">
+                            <table id="AggregateSubscriptionsTable" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Subscription</th>
+                                        <th>Subject Name</th>
+                                        <th>Connected</th>
+                                        <th>Current Value</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int i = 0; i < @Model.Extension.Model.AggregateSubscriptionGuid.Length; i++)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <input name="AggregateSubscriptionGuid" type="hidden" value="@Model.Extension.Model.AggregateSubscriptionGuid[i]" />
+                                                <input name="AggregateSubscriptionId" type="text" value="@Model.Extension.Model.AggregateSubscriptionId[i]" class="input-block-level mp-event-picker">
+                                            </td>
+                                            <td>
+                                                <input name="AggregateSubscriptionSubjectName" type="text" value="@Model.Extension.Model.AggregateSubscriptionSubjectName[i]" />
+                                            </td>
+                                            <td>
+                                                @Raw(isConnected(Model.Extension.Model.AggregateSubscriptionConnected[i]))
+                                            </td>
+                                            <td>
+                                                <input disabled type="text" value="@Model.Extension.Model.AggregateSubscriptionCurrentValue[i]" />
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-fr">
+                                                    <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)aggregatesubscription/delete/?id=@Model.Extension.Model.Guid&subid=@Model.Extension.Model.AggregateSubscriptionGuid[i]"><i class="icon-trash"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>
+                                            <button type="button" id="btn-NewAggregateSubscription" class="btn btn-green btn-fr"><i class="icon-plus"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                    <ul id="AggregateSubscriptions" style="list-style: none;">
-@for (int i = 0; i < @Model.Extension.Model.AggregateSubscriptionGuid.Length; i++)
-{
-                        <li>
-                            <div class="control-group">
-                                <div class="controls">
-                                    <div class="span2">
-                                        <button value="@Model.Extension.Model.AggregateSubscriptionGuid[i]" data-sub-type="start" type="button" class="item btn btn-red delete-sub"><i class="icon-trash icon-large"></i></button>
-                                    </div>
-                                    <div class="span9">
-                                        <input name="StartSubscriptionGuid" type="hidden" value="@Model.Extension.Model.AggregateSubscriptionGuid[i]" />
-                                        <input name="StartSubscriptionId" type="text" value="@Model.Extension.Model.AggregateSubscriptionId[i]" class="input-block-level mp-event-picker">
-                                    </div>
-                                    <div class="span1">
-                                        @Raw(isConnected(Model.Extension.Model.AggregateSubscriptionConnected[i]))
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-}
-                    </ul>
-                    <ul style="list-style: none;">
-                        <li>
-                            <div class="control-group">
-                                <div class="controls">
-                                    <div class="span2">
-                                        <button type="button" id="NewAggregateSubscription" class="btn btn-green"><i class="icon-plus"></i></button>
-                                    </div>
-                                    <div class="span10">
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
 
-            <div class="span6">
-                <h3 class="box-header">
-                    Reset Subscriptions
-                </h3>
-                <div class="box non-collapsible">
 
-                    <ul id="ResetSubscriptions" style="list-style: none;">
-@for (int i = 0; i < @Model.Extension.Model.ResetSubscriptionGuid.Length; i++)
-{
-                            <li>
-                                <div class="control-group">
-                                    <div class="controls">
-                                        <div class="span2">
-                                            <button value="@Model.Extension.Model.ResetSubscriptionGuid[i]" data-sub-type="stop" type="button" class="item btn btn-red delete-sub"><i class="icon-trash icon-large"></i></button>
-                                        </div>
-                                        <div class="span9">
-                                            <input name="ResetSubscriptionGuid" type="hidden" value="@Model.Extension.Model.ResetSubscriptionGuid[i]" />
-                                            <input name="ResetSubscriptionId" type="text" value="@Model.Extension.Model.ResetSubscriptionId[i]" class="input-block-level mp-event-picker">
-                                        </div>
-                                        <div class="span1">
-                                            @Raw(isConnected(Model.Extension.Model.ResetSubscriptionConnected[i]))
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-}
-                    </ul>
-
-                    <ul style="list-style: none;">
-                        <li>
-                            <div class="control-group">
-                                <div class="controls">
-                                    <div class="span2">
-                                        <button type="button" id="NewResetSubscription" class="btn btn-green"><i class="icon-plus"></i></button>
-                                    </div>
-                                    <div class="span10">
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-
+                    <h4>Reset Subscriptions</h4>
+                    <div class="row-fluid">
+                        <div class="well">
+                            <table id="ResetSubscriptionsTable" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Subscription</th>
+                                        <th>Connected</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int i = 0; i < @Model.Extension.Model.ResetSubscriptionGuid.Length; i++)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <input name="StartSubscriptionGuid" type="hidden" value="@Model.Extension.Model.ResetSubscriptionGuid[i]" />
+                                                <input name="StartSubscriptionId" type="text" value="@Model.Extension.Model.ResetSubscriptionId[i]" class="input-block-level mp-event-picker">
+                                            </td>
+                                            <td>
+                                                @Raw(isConnected(Model.Extension.Model.ResetSubscriptionConnected[i]))
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-fr">
+                                                    <a class="btn btn-red delete-item" href="@Raw(Model.Context.Paths.Current)resetsubscription/delete/?id=@Model.Extension.Model.Guid&subid=@Model.Extension.Model.ResetSubscriptionGuid[i]"><i class="icon-trash"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td>
+                                            <button type="button" id="btn-NewResetSubscription" class="btn btn-green btn-fr"><i class="icon-plus"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -151,57 +169,82 @@
     <text>$("form").dirty("setAsDirty");</text>
 }
 
-    function newSubElement(prefix) {
-        return '<li>\
-            <div class="control-group">\
-                <div class="controls">\
-                    <div class="span2">\
-                    </div>\
-                    <div class="span9">\
-                        <input name="' + prefix + 'SubscriptionGuid" type="hidden" value="">\
-                        <input name="' + prefix + 'SubscriptionId" type="text" value="" class="input-block-level mp-event-picker">\
-                    </div>\
-                    <div class="span1">\
+    function newAggregateSubscription() {
+        return '<tr>\
+                    <td>\
+                        <input name="AggregateSubscriptionGuid" type="hidden" value="" />\
+                        <input name="AggregateSubscriptionId" type="text" value="" class="input-block-level mp-event-picker">\
+                    </td>\
+                    <td>\
+                        <input name="AggregateSubscriptionSubjectName" type="text" value="" />\
+                    </td>\
+                    <td>\
                         <i class=\"icon-remove icon-large\"></i>\
-                    </div>\
-                </div>\
-            </div>\
-        </li>';
+                    </td>\
+                    <td>\
+                        <input disabled type="text" value="" />\
+                    </td>\
+                    <td class="span2">\
+                        <div class="btn-group btn-fr">\
+                            <a class="btn btn-red btn-deleterow" href="#"><i class="icon-trash"></i></a>\
+                        </div>\
+                    </td>\
+                </tr>';
     }
 
+    function newResetSubscription() {
+        return '<tr>\
+                    <td>\
+                        <input name="ResetSubscriptionGuid" type="hidden" value="" />\
+                        <input name="ResetSubscriptionId" type="text" value="" class="input-block-level mp-event-picker">\
+                    </td>\
+                    <td>\
+                        <i class=\"icon-remove icon-large\"></i>\
+                    </td>\
+                    <td class="span2">\
+                        <div class="btn-group btn-fr">\
+                            <a class="btn btn-red btn-deleterow" href="#"><i class="icon-trash"></i></a>\
+                        </div>\
+                    </td>\
+                </tr>';
+    }
+
+    function applyTempDelete() {
+        $(".btn-deleterow").click(function (event) {
+            event.preventDefault();
+            $(this).closest("tr").remove();
+        });
+    }
+
+    $("#btn-NewResetSubscription").click(function () {
+        $('#ResetSubscriptionsTable tr:last').before(newResetSubscription());
+        $("form").dirty("setAsDirty");
+        applyTempDelete();
+        applyMPEventPickerOnClick();
+    });
+
+    $("#btn-NewAggregateSubscription").click(function () {
+        $('#AggregateSubscriptionsTable tr:last').before(newAggregateSubscription());
+        $("form").dirty("setAsDirty");
+        applyTempDelete();
+        applyMPEventPickerOnClick();
+    });
+
     function ApplyDelete(theSelector) {
-        $(theSelector).on('click', '.delete-sub', function () {
-            var id = $(this).attr('value');
-            var subtype = $(this).data('sub-type');
-            var closestli = $(this).closest("li");
-            if (confirm("Delete the Subscription?")) {
+        $(theSelector).on('click', '.delete-item', function (event) {
+            event.preventDefault();
+            var closesttr = $(this).closest("tr");
+            if (confirm("Are you sure you want to Delete the Subscription?")) {
                 $.ajax({
                     type: "POST",
-                    url: '@Raw(Model.Context.Paths.Current)subscriptiondelete/?id=@Model.Extension.Model.Guid&subtype=' + subtype + '&subid=' + id,
+                    url: $(this).attr('href'),
                     success: function () {
-                        closestli.remove();
+                        closesttr.remove();
                     }
                 });
             }
         });
     }
 
-    $('#NewAggregateSubscription').on('click', function () {
-        $('#AggregateSubscriptions').append(newSubElement('Aggregate'));
-        var NewAggregateSubscription = $('#AggregateSubscriptions li:last-child');
-        applyMPEventPickerOnClick();
-        ApplyDelete(NewAggregateSubscription.find(':button'));
-        $("form").dirty("setAsDirty");
-    });
-
-    $('#NewResetSubscription').on('click', function () {
-        $('#ResetSubscriptions').append(newSubElement('Reset'));
-        var NewResetSubscription = $('#ResetSubscriptions li:last-child');
-        applyMPEventPickerOnClick();
-        ApplyDelete(NewResetSubscription.find(':button'));
-        $("form").dirty("setAsDirty");
-    });
-
     ApplyDelete( document );
-
 </script>
