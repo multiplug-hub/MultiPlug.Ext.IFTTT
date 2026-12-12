@@ -42,6 +42,7 @@ namespace MultiPlug.Ext.IFTTT.Controllers.Settings.Aggregators
                     ResetSubscriptionGuid = Aggregator.ResetSubscriptions.Select(s => s.Guid).ToArray(),
                     ResetSubscriptionId = Aggregator.ResetSubscriptions.Select(s => s.Id).ToArray(),
                     ResetSubscriptionConnected = Aggregator.ResetSubscriptions.Select(s => s.Connected).ToArray(),
+                    ResetTimerDuration = Aggregator.ResetTimerDuration.Value
                 },
                 Template = "GetAggregatorViewContents"
             };
@@ -113,8 +114,9 @@ namespace MultiPlug.Ext.IFTTT.Controllers.Settings.Aggregators
                         Description = theModel.EventDescription
                     },
                     AggregatedSubscriptions = AggregateSubscriptions.ToArray(),
-                    ResetSubscriptions = ResetSubscriptions.ToArray()
-                    });
+                    ResetSubscriptions = ResetSubscriptions.ToArray(),
+                    ResetTimerDuration = theModel.ResetTimerDuration
+                });
             }
 
             return new Response

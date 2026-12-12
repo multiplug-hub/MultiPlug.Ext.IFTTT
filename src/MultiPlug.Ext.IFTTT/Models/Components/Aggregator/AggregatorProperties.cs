@@ -14,5 +14,7 @@ namespace MultiPlug.Ext.IFTTT.Models.Components.Aggregator
         public AggregatorSubscription[] AggregatedSubscriptions { get; set; }
         [DataMember]
         public Subscription[] ResetSubscriptions { get; set; }
+        [DataMember]
+        public double? ResetTimerDuration { get; set; }
     }
 }

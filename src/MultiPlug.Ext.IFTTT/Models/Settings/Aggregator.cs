@@ -14,5 +14,6 @@ namespace MultiPlug.Ext.IFTTT.Models.Settings
         public string[] ResetSubscriptionGuid { get; set; }
         public string[] ResetSubscriptionId { get; set; }
         public bool[] ResetSubscriptionConnected { get; internal set; }
+        public double ResetTimerDuration { get; internal set; }
     }
 }

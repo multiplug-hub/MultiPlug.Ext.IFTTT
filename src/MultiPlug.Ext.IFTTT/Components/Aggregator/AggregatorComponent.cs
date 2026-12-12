@@ -1,10 +1,10 @@
-﻿using MultiPlug.Base.Exchange;
-using MultiPlug.Ext.IFTTT.Models.Components.Aggregator;
-using MultiPlug.Ext.IFTTT.Models.Exchange;
-using MultiPlug.Extension.Core;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Timers;
+using MultiPlug.Base.Exchange;
+using MultiPlug.Ext.IFTTT.Models.Components.Aggregator;
+using MultiPlug.Ext.IFTTT.Models.Exchange;
 
 namespace MultiPlug.Ext.IFTTT.Components.Aggregator
 {
@@ -15,11 +15,17 @@ namespace MultiPlug.Ext.IFTTT.Components.Aggregator
         public event Action EventsUpdated;
         public event Action SubscriptionsUpdated;
 
+        private System.Timers.Timer m_ResetTimer;
+
         public AggregatorComponent(string theGuid)
         {
             AggregatedSubscriptions = new AggregatorSubscription[0];
             ResetSubscriptions = new Subscription[0];
             Event = new Event { Guid = theGuid, Id = "IFTTT.Aggregator." + System.Guid.NewGuid().ToString().Substring(9, 4), Description = "Aggregator", Group = "Aggregators" };
+            ResetTimerDuration = 0;
+            m_ResetTimer = new System.Timers.Timer();
+            m_ResetTimer.Elapsed += new ElapsedEventHandler(ResetTimerElapsed);
+            m_ResetTimer.AutoReset = false;
         }
 
         internal void UpdateProperties(AggregatorProperties theNewProperties)
@@ -27,18 +33,26 @@ namespace MultiPlug.Ext.IFTTT.Components.Aggregator
             bool SuUpdated = false;
             bool EvUpdated = false;
 
-            if (theNewProperties.Event.Guid != Event.Guid)
-                return;
-
-            if (theNewProperties.Event.Description != Event.Description)
+            if(theNewProperties.Event != null)
             {
-                Event.Description = theNewProperties.Event.Description;
-                EvUpdated = true;
+                if(Event.Merge(Event, theNewProperties.Event, false, false))
+                {
+                    EvUpdated = true;
+                }
             }
-            if (theNewProperties.Event.Id != Event.Id)
+
+            if(theNewProperties.ResetTimerDuration != null && theNewProperties.ResetTimerDuration != ResetTimerDuration)
             {
-                Event.Id = theNewProperties.Event.Id;
-                EvUpdated = true;
+                ResetTimerDuration = theNewProperties.ResetTimerDuration;
+
+                m_ResetTimer.Stop();
+
+                if(ResetTimerDuration > 0)
+                {
+                    m_ResetTimer.Enabled = true; // Known Bug https://github.com/dotnet/runtime/issues/98280
+                    m_ResetTimer.Interval = ResetTimerDuration.Value;
+                    m_ResetTimer.Enabled = false;
+                }
             }
 
             if (theNewProperties.AggregatedSubscriptions != null)
@@ -148,6 +162,8 @@ namespace MultiPlug.Ext.IFTTT.Components.Aggregator
             {
                 if (AggregatedSubscriptions.All(s => s.StoredPayloadSubject != null))
                 {
+                    m_ResetTimer.Stop();
+
                     PayloadSubject[] Subjects = AggregatedSubscriptions.Select(s => s.StoredPayloadSubject).ToArray();
 
                     Array.ForEach(AggregatedSubscriptions, s => s.Reset());
@@ -158,13 +174,26 @@ namespace MultiPlug.Ext.IFTTT.Components.Aggregator
                         Subjects
                     ));
                 }
+                else
+                {
+                    if(ResetTimerDuration > 0 && m_ResetTimer.Enabled == false)
+                    {
+                        m_ResetTimer.Start();
+                    }
+                }
             }
+        }
+
+        private void ResetTimerElapsed(object sender, ElapsedEventArgs e)
+        {
+            OnReset(null);
         }
 
         private void OnReset(SubscriptionEvent obj)
         {
             lock (m_Lock)
             {
+                m_ResetTimer.Stop();
                 Array.ForEach(AggregatedSubscriptions, s => s.Reset());
             }
         }
